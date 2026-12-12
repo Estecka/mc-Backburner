@@ -57,3 +57,5 @@
 - Backlog now accepts SNBT texts as entries.
 ### 1.6.1
 - Updated for MC 26.3
+### 1.6.2
+- Updated for MC 26.4

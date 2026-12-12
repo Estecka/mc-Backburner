@@ -3,6 +3,7 @@ package tk.estecka.backburner.hud;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.minecraft.client.DeltaTracker;
 import org.joml.Matrix3x2fStack;
 import net.minecraft.client.Minecraft;
@@ -19,7 +20,8 @@ import tk.estecka.backburner.BacklogEntry;
 
 import static tk.estecka.backburner.Backburner.CONFIG;
 
-public class BacklogHud 
+public class BacklogHud
+implements HudElement
 {
 	static public final Map<Identifier,GuiSpriteInfo> sprites = new HashMap<Identifier,GuiSpriteInfo>();
 	static private final Identifier ICON_ID   = Identifier.fromNamespaceAndPath(Backburner.MODID, "textures/gui/backlog/icon.png"  );
@@ -36,7 +38,15 @@ public class BacklogHud
 		this.client = Minecraft.getInstance();
 	}
 
-	public void	Render(GuiGraphicsExtractor context, DeltaTracker deltaTracker){
+	// MC 26.3
+	@Override
+	public void extractRenderState(GuiGraphicsExtractor context, DeltaTracker deltaTracker) {
+		this.extractRenderState(context);
+	}
+	
+	// MC 26.4+
+	// @Override
+	public void extractRenderState(GuiGraphicsExtractor context) {
 		this.textRenderer = client.font;
 		final List<BacklogEntry> items;
 		if (BacklogData.instance==null || (items=BacklogData.instance.content) == null || items.isEmpty())

@@ -31,5 +31,12 @@ Current master
 - `Drawcontext` no longer provides a vertex provider.
 - `TextRenderer::drawWithOutline` is now incompatible with the data from the draw context.
 
+## 26.1
+Mojmapocalypse
+
 ## 26.3
 - Something In the fabric API resource reload api changed, and the new deprecated classes are broken. Simply recompiling fixes it.
+
+## 26.4
+### Backward Compatible
+- Fabric Api's `HudElement` takes a different set of parameters. Both versions can be implemented in the same class.

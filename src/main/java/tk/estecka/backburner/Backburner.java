@@ -51,6 +51,6 @@ public class Backburner implements ClientModInitializer {
 		ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath(MODID, "notebook"), mod, Component.literal("Note-Book"), PackActivationType.NORMAL);
 		ResourceLoader.registerBuiltinPack(Identifier.fromNamespaceAndPath(MODID, "questlog"), mod, Component.literal("Final Questlog"), PackActivationType.NORMAL);
 
-		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(MODID, "backlog"), new BacklogHud()::Render);
+		HudElementRegistry.attachElementBefore(VanillaHudElements.HOTBAR, Identifier.fromNamespaceAndPath(MODID, "backlog"), new BacklogHud());
 	}
 }
